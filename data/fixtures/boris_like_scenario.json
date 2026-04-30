@@ -1,0 +1,13 @@
+{
+  "name": "Boris-like 120h extreme rainfall replay",
+  "rain_mm_120h": 215,
+  "rain_mm_72h": 165,
+  "duration_hours": 120,
+  "soil_saturation": 0.88,
+  "source_note": "Hackathon scenario inspired by September 2024 Storm Boris; replace with H SAF precipitation and soil moisture extracts for production demos.",
+  "satellite_sources": [
+    "H SAF precipitation accumulation",
+    "H SAF antecedent soil moisture",
+    "Sentinel-1 / Copernicus EMS flood extent for validation"
+  ]
+}

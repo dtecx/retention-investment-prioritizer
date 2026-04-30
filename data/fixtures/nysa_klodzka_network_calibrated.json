@@ -1,0 +1,308 @@
+{
+  "metadata": {
+    "name": "Nysa Klodzka hackathon validation network",
+    "purpose": "Coarse screening graph for proving whether the model rediscovers the Kamieniec Zabkowicki priority zone without adding the planned flood reservoir as an existing asset.",
+    "validation_target_node_ids": [
+      "bardo_kamieniec_reach"
+    ],
+    "notes": [
+      "Values are MVP-scale approximations for ranking logic, not engineering design inputs.",
+      "Existing reservoirs are represented as available flood-storage abstractions.",
+      "The planned Kamieniec Zabkowicki reservoir is intentionally not included in reservoirs.",
+      "The Kamieniec Zabkowicki candidate exposure represents the Wody Polskie investment corridor: Kamieniec Zabkowicki, Byczen, Bartniki, Topola, and downstream Paczkow/Otmuchow/Nysa protection benefits."
+    ],
+    "retention_policy": {
+      "base_site_cost_m_eur": 7.5,
+      "storage_cost_m_eur_per_mcm": 2.85,
+      "large_storage_threshold_mcm": 35,
+      "large_storage_penalty": 0.24,
+      "headwater_large_reservoir_penalty": 0.28,
+      "settlement_weight": 0.22,
+      "population_weight": 0.16,
+      "coverage_weight": 0.06,
+      "min_node_risk_delta_for_settlement": 0.25,
+      "max_release_fraction": 0.9
+    },
+    "statistical_context": {
+      "source": "data/raw/urzad_statystyczny",
+      "focus_regions": [
+        "Dolnośląskie",
+        "Opolskie"
+      ],
+      "reason": "The updated score uses voivodship-scale small-retention capacity and environmental-water financing as priors for cost-aware screening."
+    },
+    "calibration_runs": [
+      {
+        "scenario": "Copernicus ERA5-Land + GloFAS Storm Boris scenario",
+        "observed_peaks_csv": "outputs/copernicus_validation/model_vs_imgw.csv",
+        "glofas_summary_csv": "data/cache/copernicus_boris/glofas/glofas_discharge_summary.csv",
+        "flood_evidence_csv": "outputs/cems/nysa_node_flood_evidence.csv",
+        "safe_peak_fraction": 0.72,
+        "min_peak_factor": 0.1,
+        "max_peak_factor": 8.0,
+        "note": "Screening calibration: gauges set peak factors and warning/safe thresholds; GloFAS fills ungauged nodes; flood evidence adjusts vulnerability sensitivity."
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "upper_nysa",
+      "name": "Upper Nysa Klodzka mountain catchment",
+      "upstream_ids": [],
+      "area_km2": 320.0,
+      "river_length_km": 42.0,
+      "slope_m_per_km": 8.0,
+      "base_curve_number": 74.0,
+      "safe_peak_m3s": 260.0,
+      "exposure_population": 5500.0,
+      "exposure_asset_m_eur": 90.0,
+      "vulnerability": 1.05,
+      "candidate_allowed": true,
+      "tags": [
+        "tributary_source",
+        "mountain"
+      ],
+      "settlements": [
+        "Międzylesie",
+        "Domaszków",
+        "Bystrzyca Kłodzka"
+      ],
+      "impervious_fraction": 0.0,
+      "permeability_score": 0.5,
+      "curve_number_delta": 0.0,
+      "peak_calibration_factor": 0.1
+    },
+    {
+      "id": "biala_ladecka",
+      "name": "Biala Ladecka tributary",
+      "upstream_ids": [],
+      "area_km2": 315.0,
+      "river_length_km": 32.0,
+      "slope_m_per_km": 11.0,
+      "base_curve_number": 75.0,
+      "safe_peak_m3s": 220.0,
+      "exposure_population": 8000.0,
+      "exposure_asset_m_eur": 120.0,
+      "vulnerability": 1.2354643327660977,
+      "candidate_allowed": true,
+      "tags": [
+        "tributary",
+        "mountain"
+      ],
+      "settlements": [
+        "Stronie Śląskie",
+        "Lądek-Zdrój"
+      ],
+      "impervious_fraction": 0.0,
+      "permeability_score": 0.5,
+      "curve_number_delta": 0.0,
+      "peak_calibration_factor": 0.1
+    },
+    {
+      "id": "klodzko_reach",
+      "name": "Klodzko confluence reach",
+      "upstream_ids": [
+        "upper_nysa",
+        "biala_ladecka"
+      ],
+      "area_km2": 260.0,
+      "river_length_km": 22.0,
+      "slope_m_per_km": 5.5,
+      "base_curve_number": 76.0,
+      "safe_peak_m3s": 509.03999999999996,
+      "exposure_population": 27000.0,
+      "exposure_asset_m_eur": 650.0,
+      "vulnerability": 1.2590645911435883,
+      "candidate_allowed": false,
+      "tags": [
+        "urban_constraint",
+        "confluence"
+      ],
+      "settlements": [
+        "Kłodzko",
+        "Żelazno"
+      ],
+      "impervious_fraction": 0.0,
+      "permeability_score": 0.5,
+      "curve_number_delta": 0.0,
+      "peak_calibration_factor": 0.6607145950316777
+    },
+    {
+      "id": "bardo_kamieniec_reach",
+      "name": "Kamieniec Zabkowicki planned reservoir corridor",
+      "upstream_ids": [
+        "klodzko_reach"
+      ],
+      "area_km2": 210.0,
+      "river_length_km": 26.0,
+      "slope_m_per_km": 4.5,
+      "base_curve_number": 77.0,
+      "safe_peak_m3s": 609.12,
+      "exposure_population": 62000.0,
+      "exposure_asset_m_eur": 1600.0,
+      "vulnerability": 1.3655978471547263,
+      "candidate_allowed": true,
+      "tags": [
+        "candidate_valley",
+        "validation_target"
+      ],
+      "settlements": [
+        "Bardo",
+        "Kamieniec Ząbkowicki",
+        "Byczeń",
+        "Bartniki"
+      ],
+      "impervious_fraction": 0.0,
+      "permeability_score": 0.5,
+      "curve_number_delta": 0.0,
+      "peak_calibration_factor": 0.5489164598845355
+    },
+    {
+      "id": "topola_kozielno_reach",
+      "name": "Topola-Kozielno existing retention reach",
+      "upstream_ids": [
+        "bardo_kamieniec_reach"
+      ],
+      "area_km2": 180.0,
+      "river_length_km": 18.0,
+      "slope_m_per_km": 2.2,
+      "base_curve_number": 72.0,
+      "safe_peak_m3s": 650.0,
+      "exposure_population": 6000.0,
+      "exposure_asset_m_eur": 180.0,
+      "vulnerability": 1.0040899862442643,
+      "candidate_allowed": false,
+      "tags": [
+        "existing_retention"
+      ],
+      "settlements": [
+        "Topola",
+        "Kozielno",
+        "Paczków"
+      ],
+      "impervious_fraction": 0.0,
+      "permeability_score": 0.5,
+      "curve_number_delta": 0.0,
+      "peak_calibration_factor": 0.1
+    },
+    {
+      "id": "otmuchow_reach",
+      "name": "Otmuchow existing retention reach",
+      "upstream_ids": [
+        "topola_kozielno_reach"
+      ],
+      "area_km2": 145.0,
+      "river_length_km": 16.0,
+      "slope_m_per_km": 1.9,
+      "base_curve_number": 71.0,
+      "safe_peak_m3s": 620.0,
+      "exposure_population": 6500.0,
+      "exposure_asset_m_eur": 210.0,
+      "vulnerability": 1.0,
+      "candidate_allowed": false,
+      "tags": [
+        "existing_retention"
+      ],
+      "settlements": [
+        "Otmuchów"
+      ],
+      "impervious_fraction": 0.0,
+      "permeability_score": 0.5,
+      "curve_number_delta": 0.0,
+      "peak_calibration_factor": 0.3851642521692732
+    },
+    {
+      "id": "nysa_reach",
+      "name": "Nysa existing retention reach",
+      "upstream_ids": [
+        "otmuchow_reach"
+      ],
+      "area_km2": 120.0,
+      "river_length_km": 14.0,
+      "slope_m_per_km": 1.7,
+      "base_curve_number": 71.0,
+      "safe_peak_m3s": 533.52,
+      "exposure_population": 43000.0,
+      "exposure_asset_m_eur": 1100.0,
+      "vulnerability": 1.3239440439979033,
+      "candidate_allowed": false,
+      "tags": [
+        "existing_retention",
+        "urban_downstream"
+      ],
+      "settlements": [
+        "Nysa"
+      ],
+      "impervious_fraction": 0.0,
+      "permeability_score": 0.5,
+      "curve_number_delta": 0.0,
+      "peak_calibration_factor": 2.9532889081571563
+    },
+    {
+      "id": "downstream_lewin_brzeg",
+      "name": "Downstream Nysa-Lewin-Brzeg exposure corridor",
+      "upstream_ids": [
+        "nysa_reach"
+      ],
+      "area_km2": 260.0,
+      "river_length_km": 54.0,
+      "slope_m_per_km": 0.9,
+      "base_curve_number": 73.0,
+      "safe_peak_m3s": 622.0799999999999,
+      "exposure_population": 36000.0,
+      "exposure_asset_m_eur": 900.0,
+      "vulnerability": 1.5421764705882353,
+      "candidate_allowed": false,
+      "tags": [
+        "downstream_exposure"
+      ],
+      "settlements": [
+        "Lewin Brzeski",
+        "Skorogoszcz",
+        "Brzeg"
+      ],
+      "impervious_fraction": 0.0,
+      "permeability_score": 0.5,
+      "curve_number_delta": 0.0,
+      "peak_calibration_factor": 1.156174466141898
+    }
+  ],
+  "reservoirs": [
+    {
+      "id": "topola",
+      "name": "Topola reservoir",
+      "node_id": "topola_kozielno_reach",
+      "flood_storage_mcm": 27.0,
+      "initial_fill_fraction": 0.0,
+      "max_release_m3s": 260.0,
+      "source_note": "MVP abstraction of existing Nysa Klodzka cascade"
+    },
+    {
+      "id": "kozielno",
+      "name": "Kozielno reservoir",
+      "node_id": "topola_kozielno_reach",
+      "flood_storage_mcm": 16.0,
+      "initial_fill_fraction": 0.0,
+      "max_release_m3s": 260.0,
+      "source_note": "MVP abstraction of existing Nysa Klodzka cascade"
+    },
+    {
+      "id": "otmuchow",
+      "name": "Otmuchow reservoir",
+      "node_id": "otmuchow_reach",
+      "flood_storage_mcm": 75.0,
+      "initial_fill_fraction": 0.0,
+      "max_release_m3s": 470.0,
+      "source_note": "MVP flood-reserve abstraction of existing Nysa Klodzka cascade"
+    },
+    {
+      "id": "nysa",
+      "name": "Nysa reservoir",
+      "node_id": "nysa_reach",
+      "flood_storage_mcm": 60.0,
+      "initial_fill_fraction": 0.0,
+      "max_release_m3s": 600.0,
+      "source_note": "MVP flood-reserve abstraction of existing Nysa Klodzka cascade"
+    }
+  ]
+}

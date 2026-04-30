@@ -1,0 +1,7 @@
+numpy
+pandas
+openpyxl
+xarray
+cfgrib
+cdsapi
+asf-search

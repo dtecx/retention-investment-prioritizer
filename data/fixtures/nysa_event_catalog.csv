@@ -1,0 +1,2 @@
+event_id,scenario_path,observed_peaks_csv,expected_top_node_id
+storm_boris_2024,copernicus_boris_scenario.json,../../outputs/copernicus_validation/model_vs_imgw.csv,bardo_kamieniec_reach

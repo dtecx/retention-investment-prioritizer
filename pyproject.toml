@@ -1,0 +1,18 @@
+[project]
+name = "flood-decision"
+version = "0.1.0"
+description = "Hackathon MVP for satellite-assisted retention investment prioritization."
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "pandas",
+  "openpyxl",
+  "xarray",
+  "cfgrib",
+  "cdsapi",
+  "asf-search",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

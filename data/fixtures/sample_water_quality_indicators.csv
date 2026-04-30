@@ -1,0 +1,4 @@
+time,site_id,node_id,turbidity_ntu,ndti,chlorophyll_a_ug_l,ndci,thermal_anomaly_c
+2024-09-14T10:00:00Z,Czechnica Intake,nysa_reach,18,0.10,8,0.03,0.8
+2024-09-15T10:00:00Z,Czechnica Intake,nysa_reach,95,0.48,12,0.06,1.1
+2024-07-21T10:00:00Z,Olawa Sample Point,downstream_lewin_brzeg,12,0.06,58,0.31,0.4

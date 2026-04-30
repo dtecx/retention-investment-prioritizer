@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: flood-decision
+Version: 0.1.0
+Summary: Hackathon MVP for satellite-assisted retention investment prioritization.
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: openpyxl
+Requires-Dist: xarray
+Requires-Dist: cfgrib
+Requires-Dist: cdsapi
+Requires-Dist: asf-search

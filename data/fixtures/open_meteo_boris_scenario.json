@@ -1,0 +1,42 @@
+{
+  "name": "Open-Meteo ERA5 Storm Boris scenario",
+  "rain_mm_120h": 219.125,
+  "rain_mm_72h": 142.5875,
+  "duration_hours": 120.0,
+  "soil_saturation": 0.6290306712962963,
+  "source_note": "Built from Open-Meteo archive time series used as an ERA-style hackathon fallback for precipitation and soil moisture.",
+  "satellite_sources": [
+    "Open-Meteo ERA precipitation",
+    "Open-Meteo soil moisture"
+  ],
+  "node_rain_mm_120h": {
+    "bardo_kamieniec_reach": 262.0,
+    "biala_ladecka": 227.0,
+    "downstream_lewin_brzeg": 122.7,
+    "klodzko_reach": 204.5,
+    "nysa_reach": 245.1,
+    "otmuchow_reach": 245.1,
+    "topola_kozielno_reach": 262.0,
+    "upper_nysa": 184.6
+  },
+  "node_rain_mm_72h": {
+    "bardo_kamieniec_reach": 176.6,
+    "biala_ladecka": 141.4,
+    "downstream_lewin_brzeg": 84.0,
+    "klodzko_reach": 125.6,
+    "nysa_reach": 167.5,
+    "otmuchow_reach": 167.5,
+    "topola_kozielno_reach": 176.6,
+    "upper_nysa": 101.5
+  },
+  "node_soil_saturation": {
+    "bardo_kamieniec_reach": 0.6896527777777778,
+    "biala_ladecka": 0.7138194444444445,
+    "downstream_lewin_brzeg": 0.3919212962962963,
+    "klodzko_reach": 0.6400694444444445,
+    "nysa_reach": 0.6187731481481481,
+    "otmuchow_reach": 0.6187731481481481,
+    "topola_kozielno_reach": 0.6896527777777778,
+    "upper_nysa": 0.6695833333333333
+  }
+}

@@ -1,0 +1,9 @@
+node_id,impervious_fraction,permeability_score,curve_number_delta
+upper_nysa,0.04,0.72,0
+biala_ladecka,0.05,0.68,0
+klodzko_reach,0.34,0.30,2
+bardo_kamieniec_reach,0.12,0.48,0
+topola_kozielno_reach,0.08,0.56,0
+otmuchow_reach,0.10,0.52,0
+nysa_reach,0.39,0.28,2
+downstream_lewin_brzeg,0.22,0.40,1

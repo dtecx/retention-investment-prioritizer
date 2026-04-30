@@ -1,0 +1,42 @@
+{
+  "name": "Copernicus ERA5-Land + GloFAS Storm Boris scenario",
+  "rain_mm_120h": 203.03422222136504,
+  "rain_mm_72h": 125.21942878461505,
+  "duration_hours": 120.0,
+  "soil_saturation": 0.5326718775922811,
+  "source_note": "Built from manually downloaded Copernicus CDS ERA5-Land hourly precipitation ZIPs. Soil saturation uses ERA5-Land soil water where available and CEMS GloFAS root-zone soil wetness as fallback.",
+  "satellite_sources": [
+    "Copernicus CDS ERA5-Land precipitation",
+    "CEMS GloFAS soil wetness"
+  ],
+  "node_rain_mm_120h": {
+    "bardo_kamieniec_reach": 234.65664683806,
+    "biala_ladecka": 216.4953197059,
+    "downstream_lewin_brzeg": 116.44503457011109,
+    "klodzko_reach": 168.41214926832,
+    "nysa_reach": 236.09992810179028,
+    "otmuchow_reach": 244.593187618569,
+    "topola_kozielno_reach": 252.00165832706,
+    "upper_nysa": 155.56985334111
+  },
+  "node_rain_mm_72h": {
+    "bardo_kamieniec_reach": 150.20749900806,
+    "biala_ladecka": 129.5485587559,
+    "downstream_lewin_brzeg": 74.8507322701111,
+    "klodzko_reach": 91.16362956832,
+    "nysa_reach": 157.2152910877903,
+    "otmuchow_reach": 162.986138708569,
+    "topola_kozielno_reach": 165.57092418706,
+    "upper_nysa": 70.21265669111
+  },
+  "node_soil_saturation": {
+    "bardo_kamieniec_reach": 0.5408192276954651,
+    "biala_ladecka": 0.5518285036087036,
+    "downstream_lewin_brzeg": 0.3941985368728637,
+    "klodzko_reach": 0.582763135433197,
+    "nysa_reach": 0.4460960030555725,
+    "otmuchow_reach": 0.4941838979721069,
+    "topola_kozielno_reach": 0.5214201211929321,
+    "upper_nysa": 0.7300655949074074
+  }
+}
