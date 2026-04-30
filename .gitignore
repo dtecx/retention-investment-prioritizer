@@ -2,6 +2,9 @@
 outputs/
 data/cache
 
+# Presentation
+PRESENTATION_PLAN.md
+
 # Cases
 cases/
 
